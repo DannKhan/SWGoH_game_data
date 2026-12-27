@@ -1,0 +1,37 @@
+name: Update SWGoH Localization
+
+on:
+  schedule:
+    # Запускается автоматически каждый день в 04:00 UTC
+    - cron: '0 4 * * *'
+  workflow_dispatch: # Позволяет запускать вручную одной кнопкой
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install brotli
+        run: sudo apt-get update && sudo apt-get install -y brotli
+
+      - name: Download and decompress localization files
+        run: |
+          curl -sL "https://githubusercontent.com" -o rus.br
+          brotli -d rus.br -o RUS_RU
+          rm rus.br
+
+          curl -sL "https://githubusercontent.com" -o eng.br
+          brotli -d eng.br -o ENG_US
+          rm eng.br
+
+      - name: Commit and push unpacked files
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add RUS_RU ENG_US
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update localization files" && git push)
