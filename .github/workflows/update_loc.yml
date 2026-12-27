@@ -2,9 +2,8 @@ name: Update SWGoH Localization
 
 on:
   schedule:
-    # Запускается автоматически каждый день в 04:00 UTC
     - cron: '0 4 * * *'
-  workflow_dispatch: # Позволяет запускать вручную одной кнопкой
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -21,17 +20,20 @@ jobs:
 
       - name: Download and decompress localization files
         run: |
-          curl -sL "https://githubusercontent.com" -o rus.br
+          BASE_URL="https://githubusercontent.com"
+          REPO_PATH="/swgoh-utils/gamedata/main/"
+          
+          curl -fSL "${BASE_URL}${REPO_PATH}Loc_RUS_RU.txt.json.br" -o rus.br
           brotli -d rus.br -o RUS_RU
           rm rus.br
 
-          curl -sL "https://githubusercontent.com" -o eng.br
+          curl -fSL "${BASE_URL}${REPO_PATH}Loc_ENG_US.txt.json.br" -o eng.br
           brotli -d eng.br -o ENG_US
           rm eng.br
 
       - name: Commit and push unpacked files
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
-          git config --local user.name "github-actions[bot]"
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
           git add RUS_RU ENG_US
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update localization files" && git push)
