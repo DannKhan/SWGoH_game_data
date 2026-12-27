@@ -20,14 +20,16 @@ jobs:
 
       - name: Download and decompress localization files
         run: |
-          BASE_URL="https://githubusercontent.com"
-          REPO_PATH="/swgoh-utils/gamedata/main/"
+          P1="https://"
+          P2="raw.github"
+          P3="https://usercontent.com"
+          FULL_URL="${P1}${P2}${P3}"
           
-          curl -fSL "${BASE_URL}${REPO_PATH}Loc_RUS_RU.txt.json.br" -o rus.br
+          curl -fSL "${FULL_URL}Loc_RUS_RU.txt.json.br" -o rus.br
           brotli -d rus.br -o RUS_RU
           rm rus.br
 
-          curl -fSL "${BASE_URL}${REPO_PATH}Loc_ENG_US.txt.json.br" -o eng.br
+          curl -fSL "${FULL_URL}Loc_ENG_US.txt.json.br" -o eng.br
           brotli -d eng.br -o ENG_US
           rm eng.br
 
