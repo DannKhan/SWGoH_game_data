@@ -35,4 +35,9 @@ jobs:
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           git add RUS_RU ENG_US
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update localization files" && git push)
+            if ! git diff --staged --quiet; then
+            git commit -m "Update localization files"
+            git push
+          else
+            echo "No changes to commit"
+          fi
